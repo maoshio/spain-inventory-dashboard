@@ -4,6 +4,10 @@
   "type": "module",
   "scripts": {
     "build": "bash scripts/build.sh",
-    "validate": "node scripts/validate-artifact.mjs"
+    "validate": "node scripts/validate-artifact.mjs",
+    "test:otd": "node scripts/test-otd.mjs && node scripts/test-otd-integration.mjs && node scripts/test-otd-ui.mjs && node scripts/test-pages-cors.mjs"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.12"
   }
 }
