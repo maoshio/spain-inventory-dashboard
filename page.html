@@ -49,6 +49,39 @@
 /* OTD uses the approved twelve-cell heatmap; every value comes from the uploaded snapshot. */
 .otd-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}.otd-heading .panel-title{font-size:clamp(14px,1.12vw,20px);margin:0}.otd-switch{display:flex;padding:2px;border:1px solid #2b4053;border-radius:6px;gap:2px;flex:none}.otd-switch button{border:0;border-radius:4px;color:#a7b9cb;background:transparent;padding:4px 7px;font-size:10px;white-space:nowrap}.otd-switch button[aria-pressed=true]{background:#244a68;color:#e8f4ff}.otd-switch button:focus-visible{outline:2px solid #8ec6eb}.panel-flow .panel-subtitle{font-size:10px;line-height:14px;margin:5px 0 8px}.otd-metrics{display:flex;gap:clamp(20px,3vw,48px);margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid #293a4d;flex:none}.otd-metrics small{display:block;font-size:10px;color:#9cabbc;margin-bottom:3px}.otd-metrics strong{font-size:clamp(17px,1.5vw,24px);font-weight:500;line-height:1.15;color:#8ec6eb;font-variant-numeric:tabular-nums}.otd-heat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;flex:1;min-height:98px}.otd-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid #33516a;border-radius:5px;gap:3px;font-variant-numeric:tabular-nums;min-height:0}.otd-day{font-size:10px;color:#c6dbed}.otd-count{font-weight:500;font-size:clamp(12px,1.1vw,18px);color:#eef7ff;line-height:1}.otd-percent{font-style:normal;font-size:10px;color:#d4e7f7}.otd-help{font-size:10px;line-height:13px;color:#a5b9cc;margin:6px 0 0;flex:none}.otd-foot{display:flex;justify-content:space-between;gap:6px;margin-top:5px;font-size:10px;line-height:13px;color:#9cabbc;flex:none;flex-wrap:wrap}.otd-empty{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;color:#a5b9cc;font-size:13px;padding:8px}.otd-heat-grid[hidden],.otd-empty[hidden],[hidden]{display:none!important}.cutoff-label{display:flex;align-items:center;gap:7px;font-size:12px;color:#b6c5d5}.cutoff-label input{background:#0d1a2b;color:#e6f0fa;border:1px solid #37506c;border-radius:6px;padding:7px;color-scheme:dark}.panel-flow{overflow:visible}html[lang=en] .otd-heading .panel-title{font-size:clamp(13px,1.05vw,19px)}
 @media(max-width:640px){.otd-heading{align-items:flex-start;flex-wrap:wrap}.otd-heading .panel-title{font-size:15px}.otd-heat-grid{gap:4px}.otd-tile{gap:4px}.otd-count{font-size:12px}.otd-metrics{gap:20px}.otd-foot{font-size:9px}.otd-help{font-size:9px}.otd-switch button{padding:3px 7px}.panel-flow .panel-subtitle{margin:4px 0 6px}}
+
+/* Shared typography; retain the approved dashboard and chart structure. */
+.panel-title,.otd-heading .panel-title,html[lang=en] .otd-heading .panel-title{font-size:17px;font-weight:500;line-height:24px}
+.panel-subtitle,.panel-flow .panel-subtitle{font-size:11px;line-height:16px}
+.age-label,.warehouse-label,.model-name{font-size:13px;font-weight:400;line-height:18px}
+.age-count{font-size:15px;line-height:18px;font-weight:400;font-variant-numeric:tabular-nums}
+.heat-cell strong,.otd-count{font-family:var(--mono);font-size:16px;font-weight:400;line-height:18px;font-variant-numeric:tabular-nums}
+.heat-cell small,.otd-percent{font-family:var(--mono);font-size:10px;font-weight:400;line-height:13px;font-variant-numeric:tabular-nums}
+.age-pct,.warehouse-label small,.model-share,.model-ratio,.model-rate{font-size:11px;line-height:15px;font-weight:400;font-variant-numeric:tabular-nums}
+.otd-day{font-size:10px;line-height:12px;font-weight:400}
+/* Compact inline OTD summary leaves space for the same count/share hierarchy as stock age. */
+.panel-flow .panel-subtitle{margin-bottom:6px}
+.otd-metrics{justify-content:flex-start;gap:24px;margin-bottom:6px;padding-bottom:5px}
+.otd-metrics>div{display:flex;align-items:baseline;gap:6px;min-width:0}
+.otd-metrics small{font-size:10px;line-height:18px;margin:0;white-space:nowrap}
+.otd-metrics strong{font-family:var(--mono);font-size:14px;line-height:18px;font-weight:400;white-space:nowrap}
+.otd-heat-grid{gap:8px;min-height:114px}
+.otd-tile{gap:2px;padding:2px 4px}
+.model-row{grid-template-columns:124px 42px minmax(35px,1fr) 98px 48px;gap:9px}
+.model-name{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:640px){
+ .panel-title,.otd-heading .panel-title,html[lang=en] .otd-heading .panel-title{font-size:15px;line-height:21px}
+ .panel-subtitle,.panel-flow .panel-subtitle{font-size:10px;line-height:14px}
+ .age-label,.warehouse-label,.model-name{font-size:11px;line-height:15px}
+ .age-count,.heat-cell strong,.otd-count{font-size:13px;line-height:16px}
+ .age-pct,.warehouse-label small,.model-share,.model-ratio,.model-rate,.heat-cell small,.otd-percent{font-size:9px;line-height:12px}
+ .otd-metrics{gap:8px}
+ .otd-metrics>div{flex-wrap:wrap;gap:0 5px}
+ .otd-metrics small{font-size:9px;line-height:15px}
+ .otd-metrics strong{font-size:12px;line-height:16px}
+ .otd-heat-grid{gap:5px;min-height:110px}
+ .model-row{grid-template-columns:96px 33px minmax(20px,1fr) 72px 38px;gap:5px}
+}
 </style>
 </head>
 <body>
@@ -99,6 +132,7 @@
     </div>
   </main>
   </div>
+
   <button class="tools-toggle" id="tools-toggle" type="button" data-zh="上传 Excel" data-en="Upload Excel">上传 Excel</button>
   <div class="control-bar" id="drop-zone">
     <div class="control-head"><div class="control-title"><span data-zh="每日更新" data-en="Daily update">每日更新</span><small><span data-zh="上传当天 Excel，按 VIN 更新汇总" data-en="Upload today’s Excel to refresh the VIN-based summary">上传当天 Excel，按 VIN 更新汇总</span></small></div><button class="close-tools" id="close-tools" type="button" aria-label="关闭上传工具 / Close upload panel">×</button></div>
@@ -134,6 +168,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       2026:['01-01','01-06','04-03','04-06','05-01','06-24','08-15','09-11','10-12','12-08','12-25','12-26'],
       2027:['01-01','01-06','03-26','03-29','05-01','06-24','09-11','10-12','11-01','12-06','12-08','12-25']
     },
+    basque:{
+      2026:['01-01','01-06','03-19','04-02','04-03','04-06','05-01','07-25','08-15','10-12','12-08','12-25'],
+      2027:['01-01','01-06','03-25','03-26','03-29','05-01','10-07','10-12','11-01','12-06','12-08','12-25']
+    },
     andalusia:{
       2026:['01-01','01-06','02-28','04-02','04-03','05-01','08-15','10-12','11-02','12-07','12-08','12-25'],
       2027:['01-01','01-06','03-01','03-25','03-26','05-01','08-16','10-12','11-01','12-06','12-08','12-25']
@@ -144,7 +182,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     motril:{region:'andalusia',2026:['05-04','06-24'],2027:['05-03','06-24']},
     archidona:{region:'andalusia',2026:['05-15','08-18'],2027:['05-15','08-18']}
   };
+  // Port municipality not yet confirmed. Count only when all possible local calendars agree.
+  const PASAJES_CANDIDATES=['lezo','pasaiaDonibane','pasaiaSanPedro','pasaiaAntxo','pasaiaTrintxerpe','errenteria','donostia'];
+  for(const [city,localDay] of Object.entries({lezo:'09-14',pasaiaDonibane:'06-24',pasaiaSanPedro:'06-29',pasaiaAntxo:'07-07',pasaiaTrintxerpe:'07-16',errenteria:'07-22',donostia:'01-20'})) LOCAL[city]={region:'basque',2026:['07-31',localDay],2027:['07-31',localDay]};
   const ALIASES={
+    'barcelona compound':'barcelona','motril compound':'motril','salinas compound':'archidona','pasajes compound':'pasajes',
     'barcelona_depot_pdi(in)_pass':'barcelona','barcelona pdi':'barcelona','es-sales and marketing':'barcelona',
     'motril_depot_arrival':'motril','motril arrival':'motril',
     'salinas_depot_pdi(in)_pass':'archidona','salinas pdi':'archidona'
@@ -182,6 +224,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     start=dateKey(start);end=dateKey(end);
     if(!start||!end)return {days:null,reason:'invalid'};
     if(start>end)return {days:null,reason:'future'};
+    if(city==='pasajes'){
+      const alternatives=PASAJES_CANDIDATES.map(candidate=>workdays(start,end,candidate));
+      if(alternatives.some(x=>x.days==null)||new Set(alternatives.map(x=>x.days)).size!==1)return {days:null,reason:'calendar'};
+      return {days:alternatives[0].days};
+    }
     const startYear=Number(start.slice(0,4)),endYear=Number(end.slice(0,4));
     for(let y=startYear;y<=endYear;y++)if(!holidays(city,y))return {days:null,reason:'calendar'};
     const key=city+start+end;
@@ -196,17 +243,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function summarize(records,asOf,hasColumn=true){
     asOf=dateKey(asOf);if(!asOf)throw new Error('Invalid data cutoff date');
-    const result={version:1,calendarVersion:'es-local-2026-2027-v1',hasColumn,asOf,valid:0,missing:0,invalid:0,calendarMissing:0,buckets:Array(12).fill(0),sum:0,max:null,average:null,unknownWarehouses:[],unsupportedYears:[]};
+    const result={version:1,calendarVersion:'es-local-2026-2027-v2',hasColumn,asOf,valid:0,missing:0,invalid:0,calendarMissing:0,buckets:Array(12).fill(0),sum:0,max:null,average:null,unknownWarehouses:[],unsupportedYears:[]};
     const unique=new Map(),unknown=new Set(),years=new Set();
     for(const r of records)if(text(r.vin))unique.set(text(r.vin),r);
     for(const r of unique.values()){
       if(!text(r.issued)){result.missing++;continue;}
       const issued=dateKey(r.issued,!!r.date1904);
       if(!issued||issued>asOf){result.invalid++;continue;}
-      const city=ALIASES[text(r.warehouse).toLowerCase()];
+      const city=ALIASES[text(r.warehouse).replace(/\s+/g,' ').toLowerCase()];
       const duration=workdays(issued,asOf,city);
       if(duration.reason==='calendar'){
-        result.calendarMissing++;if(!city)unknown.add(text(r.warehouse)||'未填库房');
+        result.calendarMissing++;if(!city||city==='pasajes')unknown.add(text(r.warehouse)||'未填库房');
         for(let y=Number(issued.slice(0,4));y<=Number(asOf.slice(0,4));y++)if(y<2026||y>2027)years.add(y);
         continue;
       }
@@ -230,7 +277,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   root.DashboardCore = core;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const AGE_LABELS = ['0–30 天', '31–60 天', '61–90 天', '91–180 天', '>180 天'];
-  const MODEL_PRIORITY = ['S05 PHEV', 'S05 BEV', 'S07 BEV', 'S07 PHEV', 'Q05'];
+  const MODEL_PRIORITY = ['Deepal S05 PHEV', 'Deepal S05 BEV', 'Deepal S07 PHEV', 'Deepal S07 BEV', 'NEVO Q05 BEV'];
   const WAREHOUSE_PRIORITY = ['Barcelona_Depot_PDI(in)_PASS', 'Motril_Depot_ARRIVAL', 'Salinas_Depot_PDI(in)_PASS'];
   const BARCELONA = 'Barcelona_Depot_PDI(in)_PASS';
   const ES_SALES = 'ES-sales and marketing';
@@ -284,6 +331,22 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return name;
   }
 
+  function canonicalModel(value) {
+    const raw=text(value);
+    const name=raw.normalize('NFKC').toUpperCase().replace(/[_–—-]+/g,' ').replace(/\s+/g,' ').replace(/(S0[57]|Q05)(?=PHEV|BEV|EV)/g,'$1 ');
+    const codes=[...name.matchAll(/(?:^|[^A-Z0-9])(S0[57]|Q05)(?=$|[^A-Z0-9])/g)].map(m=>m[1]);
+    if(new Set(codes).size!==1)return {name:raw||'未填车型',recognized:false};
+    const code=codes[0];
+    const hybrid=/(?:^|[^A-Z])PHEV(?=$|[^A-Z])|插电|插混|增程/.test(name);
+    const electric=/(?:^|[^A-Z])(?:BEV|EV)(?=$|[^A-Z])|纯电/.test(name);
+    if(hybrid&&electric)return {name:raw,recognized:false};
+    if(code==='Q05'){
+      const legacy=/^(?:(?:NEVO|CHANGAN) )?Q05$/.test(name);
+      return !hybrid&&(electric||legacy)?{name:'NEVO Q05 BEV',recognized:true}:{name:raw,recognized:false};
+    }
+    return hybrid||electric?{name:`Deepal ${code} ${hybrid?'PHEV':'BEV'}`,recognized:true}:{name:raw,recognized:false};
+  }
+
   function comparePriority(a, b, priority) {
     const ai = priority.indexOf(a.name), bi = priority.indexOf(b.name);
     if (ai >= 0 || bi >= 0) return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
@@ -303,7 +366,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     const todaySerial = Math.floor(parseDateSerial(asOf));
     const age = AGE_LABELS.map((label) => ({ label, count: 0 }));
-    const warehouseMap = new Map(), modelMap = new Map();
+    const warehouseMap = new Map(), modelMap = new Map(), unmappedModels = new Set();
     let sales = 0, dispatch = 0, anomalousDispatch = 0, invalidDates = 0;
     for (const record of unique.values()) {
       const hasSales = !!text(record.sales);
@@ -329,7 +392,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (hasSales) w.sales++;
       if (hasSales && hasDispatch) w.dispatch++;
 
-      const modelName = text(record.model) || '未填车型';
+      const modelInfo = canonicalModel(record.model);
+      const modelName = modelInfo.name;
+      if(!modelInfo.recognized)unmappedModels.add(modelName);
       if (!modelMap.has(modelName)) modelMap.set(modelName, {
         name: modelName, count: 0, sales: 0, dispatch: 0,
       });
@@ -341,7 +406,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const total = unique.size;
     return {
       total, sales, dispatch, pending: sales - dispatch, unallocated: total - sales,
-      anomalousDispatch, duplicates, skippedBlankVin, invalidDates,
+      anomalousDispatch, duplicates, skippedBlankVin, invalidDates, unmappedModels: [...unmappedModels],
       age, warehouses: [...warehouseMap.values()].sort((a,b) => comparePriority(a,b,WAREHOUSE_PRIORITY)),
       models: [...modelMap.values()].sort((a,b) => comparePriority(a,b,MODEL_PRIORITY)),
       asOf,
@@ -349,7 +414,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     };
   }
 
-  return { AGE_LABELS, aggregate, parseDateSerial, ageIndex, mappedWarehouse };
+  return { AGE_LABELS, aggregate, parseDateSerial, ageIndex, mappedWarehouse, canonicalModel };
 });
 </script>
   <script>(function () {
@@ -419,7 +484,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const label=item.tail?(otdCumulative?t('全部','All'):t('>10 天','>10 days')):`${otdCumulative?'≤ ':''}${item.day} ${t('天','days')}`;
       const cell=node('div','otd-tile');
       cell.style.background=`rgba(43,132,194,${(item.count?0.12+0.53*item.count/peak:0.06).toFixed(3)})`;
-      cell.append(node('span','otd-day',label),node('strong','otd-count',`${number(item.count)} ${t('台','units')}`),node('em','otd-percent',percent(item.count,valid)));
+      cell.append(node('span','otd-day',label),node('strong','otd-count',number(item.count)),node('em','otd-percent',percent(item.count,valid)));
       cell.setAttribute('aria-label',`${label}: ${number(item.count)} ${t('台','units')}, ${percent(item.count,valid)}`);
       return cell;
     }));
@@ -498,8 +563,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const maxModel = Math.max(1,...data.models.map((item)=>item.count));
     const modelRows = data.models.map((model) => {
       const row = node('div','model-row');
-      const label = node('div','model-name',model.name);
-      label.title = `${model.name} · ${percent(model.count,data.total)} ${t('占总库存','of stock')}`;
+      const displayName = window.DashboardCore.canonicalModel(model.name).name;
+      const label = node('div','model-name',displayName);
+      label.title = `${displayName} · ${percent(model.count,data.total)} ${t('占总库存','of stock')}`;
       const track = node('div','model-track');
       track.style.setProperty('--width',`${model.count/maxModel*100}%`);
       const filled = node('div','model-filled');
@@ -513,6 +579,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     replaceChildren($('model-list'),modelRows);
 
     const warnings = [];
+    if(SHARED_MODE!=='viewer' && data.unmappedModels?.length) warnings.push(t(`车型待确认，暂按原名显示：${data.unmappedModels.join('、')}`, `Unrecognized models retained as written: ${data.unmappedModels.join(', ')}`));
     if(data.duplicates) warnings.push(t(`发现 ${number(data.duplicates)} 行重复 VIN，按最后一行统计`, `${number(data.duplicates)} duplicate VIN rows; last row used`));
     if(data.invalidDates) warnings.push(t(`${number(data.invalidDates)} 台入库日期无效，未计入库龄分段`, `${number(data.invalidDates)} invalid or future inbound dates; excluded from ageing`));
     if(data.anomalousDispatch) warnings.push(t(`${number(data.anomalousDispatch)} 台有发运单但无销售单，未计入已配发运单`, `${number(data.anomalousDispatch)} dispatch orders without sales orders; excluded from linked total`));

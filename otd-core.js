@@ -7,6 +7,10 @@
       2026:['01-01','01-06','04-03','04-06','05-01','06-24','08-15','09-11','10-12','12-08','12-25','12-26'],
       2027:['01-01','01-06','03-26','03-29','05-01','06-24','09-11','10-12','11-01','12-06','12-08','12-25']
     },
+    basque:{
+      2026:['01-01','01-06','03-19','04-02','04-03','04-06','05-01','07-25','08-15','10-12','12-08','12-25'],
+      2027:['01-01','01-06','03-25','03-26','03-29','05-01','10-07','10-12','11-01','12-06','12-08','12-25']
+    },
     andalusia:{
       2026:['01-01','01-06','02-28','04-02','04-03','05-01','08-15','10-12','11-02','12-07','12-08','12-25'],
       2027:['01-01','01-06','03-01','03-25','03-26','05-01','08-16','10-12','11-01','12-06','12-08','12-25']
@@ -17,7 +21,11 @@
     motril:{region:'andalusia',2026:['05-04','06-24'],2027:['05-03','06-24']},
     archidona:{region:'andalusia',2026:['05-15','08-18'],2027:['05-15','08-18']}
   };
+  // Port municipality not yet confirmed. Count only when all possible local calendars agree.
+  const PASAJES_CANDIDATES=['lezo','pasaiaDonibane','pasaiaSanPedro','pasaiaAntxo','pasaiaTrintxerpe','errenteria','donostia'];
+  for(const [city,localDay] of Object.entries({lezo:'09-14',pasaiaDonibane:'06-24',pasaiaSanPedro:'06-29',pasaiaAntxo:'07-07',pasaiaTrintxerpe:'07-16',errenteria:'07-22',donostia:'01-20'})) LOCAL[city]={region:'basque',2026:['07-31',localDay],2027:['07-31',localDay]};
   const ALIASES={
+    'barcelona compound':'barcelona','motril compound':'motril','salinas compound':'archidona','pasajes compound':'pasajes',
     'barcelona_depot_pdi(in)_pass':'barcelona','barcelona pdi':'barcelona','es-sales and marketing':'barcelona',
     'motril_depot_arrival':'motril','motril arrival':'motril',
     'salinas_depot_pdi(in)_pass':'archidona','salinas pdi':'archidona'
@@ -55,6 +63,11 @@
     start=dateKey(start);end=dateKey(end);
     if(!start||!end)return {days:null,reason:'invalid'};
     if(start>end)return {days:null,reason:'future'};
+    if(city==='pasajes'){
+      const alternatives=PASAJES_CANDIDATES.map(candidate=>workdays(start,end,candidate));
+      if(alternatives.some(x=>x.days==null)||new Set(alternatives.map(x=>x.days)).size!==1)return {days:null,reason:'calendar'};
+      return {days:alternatives[0].days};
+    }
     const startYear=Number(start.slice(0,4)),endYear=Number(end.slice(0,4));
     for(let y=startYear;y<=endYear;y++)if(!holidays(city,y))return {days:null,reason:'calendar'};
     const key=city+start+end;
@@ -69,17 +82,17 @@
   }
   function summarize(records,asOf,hasColumn=true){
     asOf=dateKey(asOf);if(!asOf)throw new Error('Invalid data cutoff date');
-    const result={version:1,calendarVersion:'es-local-2026-2027-v1',hasColumn,asOf,valid:0,missing:0,invalid:0,calendarMissing:0,buckets:Array(12).fill(0),sum:0,max:null,average:null,unknownWarehouses:[],unsupportedYears:[]};
+    const result={version:1,calendarVersion:'es-local-2026-2027-v2',hasColumn,asOf,valid:0,missing:0,invalid:0,calendarMissing:0,buckets:Array(12).fill(0),sum:0,max:null,average:null,unknownWarehouses:[],unsupportedYears:[]};
     const unique=new Map(),unknown=new Set(),years=new Set();
     for(const r of records)if(text(r.vin))unique.set(text(r.vin),r);
     for(const r of unique.values()){
       if(!text(r.issued)){result.missing++;continue;}
       const issued=dateKey(r.issued,!!r.date1904);
       if(!issued||issued>asOf){result.invalid++;continue;}
-      const city=ALIASES[text(r.warehouse).toLowerCase()];
+      const city=ALIASES[text(r.warehouse).replace(/\s+/g,' ').toLowerCase()];
       const duration=workdays(issued,asOf,city);
       if(duration.reason==='calendar'){
-        result.calendarMissing++;if(!city)unknown.add(text(r.warehouse)||'未填库房');
+        result.calendarMissing++;if(!city||city==='pasajes')unknown.add(text(r.warehouse)||'未填库房');
         for(let y=Number(issued.slice(0,4));y<=Number(asOf.slice(0,4));y++)if(y<2026||y>2027)years.add(y);
         continue;
       }
