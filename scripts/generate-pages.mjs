@@ -1,5 +1,8 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
-const source=await readFile(new URL('../page.html',import.meta.url),'utf8');
+let source=await readFile(new URL('../page.html',import.meta.url),'utf8');
+const core=await readFile(new URL('../otd-core.js',import.meta.url),'utf8');
+source=source.replace(/<script id="otd-core">[\s\S]*?<\/script>/,()=>'<script id="otd-core">\n'+core+'\n</script>');
+await writeFile(new URL('../page.html',import.meta.url),source);
 const dir=new URL('../',import.meta.url);
 await mkdir(dir,{recursive:true});
 for(const [name,mode] of [['index.html','viewer'],['admin.html','admin']]) {

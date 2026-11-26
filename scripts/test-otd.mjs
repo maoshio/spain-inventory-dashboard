@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const file=new URL('../otd-core.js',import.meta.url);
+assert.ok(fs.existsSync(file),'OTD workday calculation module must exist');
+const ctx={Intl,Date,console};vm.createContext(ctx);vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+const c=ctx.OTDCore;
+const row=(vin,issued,warehouse='Barcelona_Depot_PDI(in)_PASS')=>({vin,issued,warehouse});
+assert.equal(c.workdays('2026-11-26','2026-11-26','barcelona').days,0);
+assert.equal(c.workdays('2026-11-20','2026-11-23','barcelona').days,1);
+assert.equal(c.workdays('2026-11-21','2026-11-22','barcelona').days,0);
+assert.equal(c.workdays('2026-10-09','2026-10-13','barcelona').days,1);
+assert.equal(c.workdays('2026-09-10','2026-09-14','barcelona').days,1);
+assert.equal(c.workdays('2026-09-10','2026-09-14','motril').days,2);
+assert.equal(c.workdays('2026-09-23','2026-09-25','barcelona').days,1);
+assert.equal(c.workdays('2026-04-30','2026-05-05','motril').days,1);
+assert.equal(c.workdays('2026-08-17','2026-08-19','archidona').days,1);
+assert.equal(c.workdays('2026-12-31','2027-01-04','motril').days,1);
+assert.equal(c.workdays('2027-02-26','2027-03-02','motril').days,1);
+assert.equal(c.workdays('2027-05-14','2027-05-18','barcelona').days,1);
+assert.equal(c.workdays('2027-04-30','2027-05-04','motril').days,1);
+assert.equal(c.workdays('2026-11-27','2026-11-26','barcelona').reason,'future');
+assert.equal(c.workdays('2025-12-31','2026-01-02','barcelona').reason,'calendar');
+assert.equal(c.dateKey('2026-02-30'),null);
+assert.equal(c.dateKey('26/11/2026'),'2026-11-26');
+assert.equal(c.dateKey('2026年11月26日 13:00'),'2026-11-26');
+assert.equal(c.dateKey(46352),'2026-11-26');
+assert.equal(c.dateKey(44890,true),'2026-11-26');
+assert.equal(c.madridToday(new Date('2026-11-25T23:30:00Z')),'2026-11-26');
+const s=c.summarize([row('a','2026-11-26'),row('b','2026-11-25'),row('c','2026-11-24'),row('d',''),row('e','bad'),row('f','2026-11-27'),row('g','2026-11-25','New Warehouse')],'2026-11-26');
+assert.equal(s.valid,3);assert.equal(s.missing,1);assert.equal(s.invalid,2);assert.equal(s.calendarMissing,1);assert.equal(s.average,1);assert.equal(s.max,2);
+assert.equal(s.buckets.reduce((a,b)=>a+b,0),3);assert.equal(c.project(s,true)[2].count,3);assert.equal(c.project(s,true)[11].count,3);
+assert.equal(c.summarize([row('a','2026-11-26'),row('a','2026-11-25')],'2026-11-26').buckets[1],1);
+assert.equal(c.summarize([row('a','2026-11-26')],'2026-11-26').valid,1);
+assert.equal(c.summarize([],'2026-11-26').average,null);
+assert.equal(c.summarize([row('a','2026-11-25','ES-sales and marketing')],'2026-11-26').valid,1);
+assert.equal(c.summarize([row('a','2026-11-01')],'2026-11-26').buckets[11],1);
+console.log('PASS OTD dates, weekends, regional/local holidays, cross-year, duplicates/deletion, missing/invalid/unknown and cumulative counts');
+
+for (const warehouse of ['Motril Compound','Barcelona Compound','Salinas Compound','Pasajes Compound','  MOTRIL   Compound  ']) {
+ const got=c.summarize([row('compound-test','2026-11-23',warehouse)],'2026-11-26');
+ assert.equal(got.valid,1,warehouse+' must recognize current warehouse name');
+ assert.equal(got.buckets[3],1);
+}
+assert.equal(c.workdays('2026-07-30','2026-08-03','pasajes').days,1,'Gipuzkoa July 31');
+assert.equal(c.workdays('2026-09-11','2026-09-15','pasajes').reason,'calendar','Do not guess uncertain local holiday');
+assert.equal(c.workdays('2027-10-06','2027-10-08','pasajes').days,1,'Euskadi October 7 2027');
+console.log('PASS Compound warehouse aliases and Pasajes date-range calendar coverage');
