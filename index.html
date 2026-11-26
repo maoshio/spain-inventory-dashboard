@@ -82,6 +82,31 @@
  .otd-heat-grid{gap:5px;min-height:110px}
  .model-row{grid-template-columns:96px 33px minmax(20px,1fr) 72px 38px;gap:5px}
 }
+
+/* Reserve complete rows: grid tracks must never be shorter than their cells. */
+.heatmap{grid-template-rows:22px;grid-auto-rows:minmax(42px,1fr);gap:10px;min-height:var(--warehouse-grid-min,178px)}
+.heat-cell{min-height:42px}
+.otd-heat-grid{grid-template-rows:repeat(2,minmax(56px,1fr));gap:10px;min-height:122px}
+.otd-tile{padding:4px 6px;gap:3px}
+@media(min-width:1050px) and (min-height:790px){
+ .dashboard{grid-template-rows:44px 116px minmax(280px,1fr) minmax(var(--warehouse-panel-min,269px),1.04fr)}
+}
+/* Reuse the existing chart tabs when this snapshot needs more vertical room. */
+.dashboard.compact-layout{grid-template-rows:44px 116px 38px minmax(0,1fr)}
+.dashboard.compact-layout .chart-tabs{display:flex;gap:8px}
+.dashboard.compact-layout .chart-tabs button{flex:1;padding:7px 12px;border:1px solid var(--stroke);border-radius:6px;background:transparent;color:var(--muted);font-size:13px}
+.dashboard.compact-layout .chart-tabs button[aria-pressed="true"]{color:#8ec6eb;background:#182f43;border-color:#315a7b}
+.dashboard.compact-layout .panels{display:contents}
+.dashboard.compact-layout .panel{display:none;min-height:0}
+.dashboard.compact-layout[data-view="age"] .panel-age,
+.dashboard.compact-layout[data-view="flow"] .panel-flow,
+.dashboard.compact-layout[data-view="warehouse"] .panel-warehouse,
+.dashboard.compact-layout[data-view="model"] .panel-model{display:flex}
+@media(max-width:640px){
+ .heatmap{column-gap:5px;row-gap:10px}
+ .otd-heat-grid{column-gap:5px;row-gap:10px}
+ .otd-tile{padding:4px 2px}
+}
 </style>
 </head>
 <body>
@@ -446,7 +471,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   let hasLiveData = !SHARED_MODE;
   let current = SHARED_MODE ? {data:aggregate([],new Date()),meta:{}} : seed;
-  function fitDashboard() { /* Layout is sized directly by the viewport CSS grid. */ }
+  function fitDashboard() {
+    const dashboard = $('dashboard');
+    const warehouseRows = current.data.warehouses.length;
+    // Header + 42px per row + a genuine 10px gap before each row.
+    const warehouseGridMin = 22 + warehouseRows * 52;
+    const warehousePanelMin = 91 + warehouseGridMin;
+    dashboard.style.setProperty('--warehouse-grid-min', `${warehouseGridMin}px`);
+    dashboard.style.setProperty('--warehouse-panel-min', `${warehousePanelMin}px`);
+    // 36px outer padding, 3 x 14px gaps, 44px header, 116px KPI row.
+    const requiredHeight = 238 + 280 + Math.max(250, warehousePanelMin);
+    dashboard.classList.toggle('compact-layout',
+      window.innerWidth >= 1050 && window.innerHeight >= 790 && window.innerHeight < requiredHeight);
+  }
 
   function node(tag, className = '', value = '') {
     const element = document.createElement(tag);
